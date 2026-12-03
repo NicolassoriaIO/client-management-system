@@ -1,5 +1,4 @@
-import {Entity, PrimaryGeneratedColumn} from 'typeorm'
-import { Column } from 'typeorm/browser'
+import {Column ,Entity, PrimaryGeneratedColumn} from 'typeorm'
 
 @Entity('clientes')
 export class Cliente{
@@ -7,7 +6,10 @@ export class Cliente{
   id!: number
   @Column()
   nombre!: string
+  @Column()
   apellido!: string
-  correo!: string
-  telefono!: number
+  @Column({type: 'varchar', nullable: true })
+  correo!: string | null
+  @Column()
+  telefono!: string
 }
