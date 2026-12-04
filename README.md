@@ -1,10 +1,10 @@
-# Moda Urbana — Gestión de clientes
+# Tienda moda-urbana — Gestión de clientes
 
-Moda Urbana es una tienda de ropa ficticia que necesita reemplazar su registro en papel. El módulo está pensado para listar clientes, buscarlos por nombre, registrar nuevos clientes y consultar o editar sus datos desde una computadora o un celular.
+Tienda moda-urbana es una tienda de ropa ficticia que necesita reemplazar su registro en papel. El módulo permite listar clientes, buscarlos por nombre, registrar nuevos clientes y consultar o editar sus datos desde una computadora o un celular.
 
-**Estado actual:** el prototipo de Figma tiene tres pantallas: listado, formulario y detalle. El backend ya permite consultar el listado con `GET /clientes`. El registro, la edición, la búsqueda, el detalle por ID y las pantallas de React están pendientes de implementación.
+**Estado actual:** el módulo implementa las tres pantallas del prototipo: listado, formulario y detalle. El mismo formulario sirve para registrar y editar. El listado usa una tabla en computadora y tarjetas en celular.
 
-[Ver el diseño en Figma](https://www.figma.com/design/7kfY1WQnYWkxZJf0vgwwGt/Moda-Urbana---Gestion-de-Clientes?node-id=0-1)
+[Ver el diseño en Figma](https://www.figma.com/design/7kfY1WQnYWkxZJf0vgwwGt/Moda-Urbana---Gestion-de-Clientes?node-id=0-1) · [Ver el repositorio `client-management-system`](https://github.com/NicolassoriaIO/client-management-system)
 
 ## Tecnologías y estructura
 
@@ -21,6 +21,13 @@ Necesitas **Node.js 24 LTS** actualizado (24.11 o superior), npm y **MySQL Serve
 
 ### 1. Instalar dependencias
 
+Si aún no tienes una copia local:
+
+```bash
+git clone https://github.com/NicolassoriaIO/client-management-system.git
+cd client-management-system
+```
+
 Desde la raíz del repositorio:
 
 ```bash
@@ -33,6 +40,8 @@ npm ci --prefix backend
 Abre una pestaña SQL en MySQL Workbench con una cuenta administradora, por ejemplo `root`. Si ya tienes la base, la tabla o el usuario, ejecuta solo las instrucciones de creación que falten.
 
 #### Crear la base y la tabla
+
+**El nombre de la base es configurable.** `moda_urbana` es solo un ejemplo y no tiene que coincidir con el nombre del repositorio. Si prefieres otro, como `clientes_local`, reemplaza `moda_urbana` en todos los comandos SQL de esta sección (incluidos `GRANT` y las consultas de verificación) y usa el mismo valor en `DB_NAME` en `backend/.env`. La tabla sí debe llamarse `clientes`, porque así está definida en la entidad de TypeORM.
 
 ```sql
 CREATE DATABASE moda_urbana CHARACTER SET utf8mb4;
@@ -97,7 +106,7 @@ MODIFY COLUMN telefono VARCHAR(255) NOT NULL;
 
 ### 3. Configurar el backend
 
-Crea `backend/.env` con tus valores locales. Usa el host con el que puedas conectarte desde tu equipo:
+Crea `backend/.env` con tus valores locales. Usa el host con el que puedas conectarte desde tu equipo y pon en `DB_NAME` el nombre de la base que elegiste:
 
 ```dotenv
 DB_HOST=localhost
@@ -122,4 +131,6 @@ npm --prefix frontend run dev
 ```
 
 - **API de clientes:** <http://localhost:3000/clientes>. Si la tabla está vacía, `GET /clientes` devuelve `[]`.
-- **Frontend:** abre la URL que indique Vite, normalmente <http://localhost:5173>. Por ahora muestra la plantilla inicial.
+- **Frontend:** abre la URL que indique Vite, normalmente <http://localhost:5173>. Vite reenvía las solicitudes de `/api` al backend local, por lo que no necesitas un `.env` para el frontend durante el desarrollo.
+
+Para servir el `build` fuera de Vite, configura el servidor web para entregar `index.html` en las rutas de React. Puedes reenviar `/api` a NestJS en el mismo origen, o definir `VITE_API_URL` antes de compilar si utilizas una URL de API con el CORS correspondiente.
